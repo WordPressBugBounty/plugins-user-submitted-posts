@@ -1,50 +1,26 @@
-/* 
-	User Submitted Posts : Core JS : Version 2.0
-	@ https://perishablepress.com/user-submitted-posts/
-*/
+// User Submitted Posts : Core JS : Version 3.0
+// @ https://perishablepress.com/user-submitted-posts/
+
 jQuery(document).ready(function($) {
 	
+	// submit
 	$('.usp-callout-failure').addClass('usp-hidden').hide();
 	$('#user-submitted-post').on('click', function(e) {
 		if (usp_recaptcha_disp == 'show' && usp_recaptcha_vers == 3) {
-			var validate = usp_validate();
 			e.preventDefault();
 			grecaptcha.ready(function() {
 				grecaptcha.execute(usp_recaptcha_key, { action: 'submit' }).then(function(token) {
 					$('#recaptcha_response').remove();
 					$('#usp-submit').prepend('<input type="hidden" name="recaptcha_response" id="recaptcha_response" value="'+ token +'">');
-					if (validate) $('#usp_form').unbind('submit').submit();
+					$('#usp_form').unbind('submit').submit();
 				});;
 			});
-		} else {
-			usp_validate();
 		}
 	});
-	function usp_validate() {
-		// $('#usp_form').parsley().validate();
-		if (true === $('#usp_form').parsley().isValid()) {
-			$('.usp-callout-failure').addClass('usp-hidden').hide();
-			
-			// remove empty file inputs
-			$('.usp-clone').each(function() {
-				var opt = $(this).data('parsley-excluded');
-				if (typeof opt !== 'undefined' && opt == true) {
-					var val = $(this).val();
-					if (!val.trim()) $(this).remove();
-				}
-			});
-			return true;
-		} else {
-			$('.usp-callout-failure').removeClass('usp-hidden').show();
-			return false;
-		}
-	};
 	$('#usp_form').on('submit', function(e) {
 		usp_captcha_check(e);
-		if ($(this).parsley().isValid()) {
-			$('.usp-submit').css('cursor', 'wait');
-			$('.usp-submit').attr('disabled', true);
-		}
+		$('.usp-submit').css('cursor', 'wait');
+		$('.usp-submit').attr('disabled', true);
 		usp_remember();
 	});
 	$('.usp-captcha .usp-input').on('change', function(e) {
@@ -61,15 +37,10 @@ jQuery(document).ready(function($) {
 			var usp_captcha = $('.user-submitted-captcha').val();
 			if (typeof usp_captcha != 'undefined') {
 				if (usp_captcha.match(usp_response)) {
-					$('.usp-captcha-error').remove();
-					$('.usp-captcha .usp-input').removeClass('parsley-error');
-					$('.usp-captcha .usp-input').addClass('parsley-success');
+					$('.usp-captcha').removeClass('usp-captcha-error');
 				} else {
 					if (e) e.preventDefault();
-					$('.usp-captcha-error').remove();
-					$('.usp-captcha').append('<ul class="usp-captcha-error parsley-errors-list filled"><li class="parsley-required">'+ usp_parsley_error +'</li></ul>');
-					$('.usp-captcha .usp-input').removeClass('parsley-success');
-					$('.usp-captcha .usp-input').addClass('parsley-error');
+					$('.usp-captcha').addClass('usp-captcha-error');
 				}
 			}
 		});
@@ -78,7 +49,6 @@ jQuery(document).ready(function($) {
 	// cookies
 	usp_remember();
 	usp_forget();
-	
 	function usp_cookie(selector, type) {
 		$(selector).each(function() {
 			var name = $(this).attr('id');
@@ -189,7 +159,6 @@ jQuery(document).ready(function($) {
 			} else {
 				link.hide();
 			}
-			clone.attr('data-parsley-excluded', 'true');
 		});
 	}
 	

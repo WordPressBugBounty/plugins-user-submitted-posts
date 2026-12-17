@@ -96,13 +96,12 @@ function usp_enqueueResources() {
 			
 		}
 		
-		array_push($deps, 'jquery', 'usp_cookie', 'usp_parsley');
+		array_push($deps, 'jquery', 'usp_cookie');
 		
 		$deps = array_unique($deps);
 		
-		wp_enqueue_script('usp_cookie',  $plugin_url .'/resources/jquery.cookie.js',      array('jquery'), USP_VERSION);
-		wp_enqueue_script('usp_parsley', $plugin_url .'/resources/jquery.parsley.min.js', array('jquery'), USP_VERSION);
-		wp_enqueue_script('usp_core',    $plugin_url .'/resources/jquery.usp.core.js',    $deps,           USP_VERSION);
+		wp_enqueue_script('usp_cookie', $plugin_url .'/resources/jquery.cookie.js',   array('jquery'), USP_VERSION);
+		wp_enqueue_script('usp_core',   $plugin_url .'/resources/jquery.usp.core.js', $deps,           USP_VERSION);
 		
 		do_action('usp_enqueue_after', $plugin_url, $deps);
 		
@@ -165,7 +164,6 @@ function usp_inline_script() {
 	$recaptcha_key   = isset($usp_options['recaptcha_public'])     ? $usp_options['recaptcha_public']     : '';
 	
 	$print_casing    = $usp_casing ? 'true' : 'false';
-	$parsley_error   = apply_filters('usp_parsley_error', esc_html__('Incorrect response.', 'usp'));
 	$challenge_nonce = wp_create_nonce('challenge_nonce');
 	$ajax_url        = admin_url('admin-ajax.php');
 	
@@ -175,7 +173,6 @@ function usp_inline_script() {
 	$script .= 'var usp_case_sensitivity = '.   json_encode($print_casing)    .'; ';
 	$script .= 'var usp_min_images = '.         json_encode($min_images)      .'; ';
 	$script .= 'var usp_max_images = '.         json_encode($max_images)      .'; ';
-	$script .= 'var usp_parsley_error = '.      json_encode($parsley_error)   .'; ';
 	$script .= 'var usp_multiple_cats = '.      json_encode($multiple_cats)   .'; ';
 	$script .= 'var usp_existing_tags = '.      json_encode($existing_tags)   .'; ';
 	$script .= 'var usp_recaptcha_disp = '.     json_encode($recaptcha_disp)  .'; ';

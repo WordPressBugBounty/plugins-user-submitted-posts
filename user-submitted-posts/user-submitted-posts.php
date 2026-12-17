@@ -9,9 +9,9 @@
 	Donate link: https://monzillamedia.com/donate.html
 	Contributors: specialk
 	Requires at least: 4.7
-	Tested up to: 7.1
-	Stable tag: 20261029
-	Version:    20261029
+	Tested up to: 7.2
+	Stable tag: 20261217
+	Version:    20261217
 	Requires PHP: 5.6.20
 	Text Domain: usp
 	Domain Path: /languages
@@ -36,7 +36,7 @@
 if (!defined('ABSPATH')) die();
 
 if (!defined('USP_WP_VERSION')) define('USP_WP_VERSION', '4.7');
-if (!defined('USP_VERSION'))    define('USP_VERSION', '20261029');
+if (!defined('USP_VERSION'))    define('USP_VERSION', '20261217');
 if (!defined('USP_PLUGIN'))     define('USP_PLUGIN', 'User Submitted Posts');
 if (!defined('USP_FILE'))       define('USP_FILE', plugin_basename(__FILE__));
 if (!defined('USP_PATH'))       define('USP_PATH', plugin_dir_path(__FILE__));
@@ -1919,6 +1919,8 @@ function usp_login_required_message() {
 
 
 function usp_clear_cookies() {
+	
+	if (headers_sent()) return;
 	
 	$cookies = array(
 		'user-submitted-name',

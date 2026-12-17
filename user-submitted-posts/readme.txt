@@ -9,9 +9,9 @@ Author URI: https://plugin-planet.com/
 Donate link: https://monzillamedia.com/donate.html
 Contributors: specialk
 Requires at least: 4.7
-Tested up to: 7.1
-Stable tag: 20261029
-Version:    20261029
+Tested up to: 7.2
+Stable tag: 20261217
+Version:    20261217
 Requires PHP: 5.6.20
 Text Domain: usp
 Domain Path: /languages
@@ -76,7 +76,6 @@ The submission form may include any/all of the following fields:
 * Display form anywhere via shortcode or template tag
 * Display only the fields that you want on the form
 * Set each displayed form field to be required or optional
-* Automatic client-side form validation provided by [Parsley](https://parsleyjs.org/)
 * Stops spam via input validation, your choice of captcha, and hidden field
 * Choose Google reCAPTCHA, Cloudflare Turnstile, or Challenge Question
 * Choose Google reCAPTCHA v2 ("I am not a bot") or v3 (Invisible)
@@ -767,33 +766,11 @@ If you like USP, please take a moment to [give a 5-star rating](https://wordpres
 > 🚀 Unlock powerful features and build unlimited forms with [USP Pro &raquo;](https://plugin-planet.com/usp-pro/)
 
 
-**20261029**
+**20261217**
 
-* Improves jQuery snippet used in custom login form
-* Tests on WordPress 7.1
-
-**20260916**
-
-* Improves sanitization of meta box output
-* Tests on WordPress 7.1
-
-**20260810**
-
-* Updates plugin settings page
-* Tests on WordPress 7.1
-
-**20260608**
-
-* Improves security of display shortcodes
-* Tests on WordPress 7.0
-
-**20260422**
-
-* Fixes bug with reset options
-* Adds allowed tags to sanitize checkbox output
-* Updates plugin settings page
-* Improves readme.txt documentation
-* Tests on WordPress 7.0
+* Replaces Parsley.js with native browser validation
+* Fixes "headers already sent" warning on `usp_clear_cookies`
+* Tests on WordPress 7.2
 
 
 Full changelog @ [https://plugin-planet.com/wp/changelog/user-submitted-posts.txt](https://plugin-planet.com/wp/changelog/user-submitted-posts.txt)

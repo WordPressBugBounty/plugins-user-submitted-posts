@@ -35,13 +35,13 @@ else :
 		
 		<fieldset class="usp-email">
 			<label for="user-submitted-email"><?php esc_html_e('Your Email', 'usp'); ?></label>
-			<input id="user-submitted-email" name="user-submitted-email" type="email" data-parsley-type="email" value="" placeholder="<?php esc_attr_e('Your Email', 'usp'); ?>"<?php if (usp_check_required('usp_email')) echo $usp_required; ?> class="usp-input">
+			<input id="user-submitted-email" name="user-submitted-email" type="email" value="" placeholder="<?php esc_attr_e('Your Email', 'usp'); ?>"<?php if (usp_check_required('usp_email')) echo $usp_required; ?> class="usp-input">
 		</fieldset>
 		<?php } if (($usp_options['usp_url'] == 'show' || $usp_options['usp_url'] == 'optn') && ($usp_display_url)) { ?>
 		
 		<fieldset class="usp-url">
 			<label for="user-submitted-url"><?php esc_html_e('Your URL', 'usp'); ?></label>
-			<input id="user-submitted-url" name="user-submitted-url" type="url" data-parsley-type="url" value="" placeholder="<?php esc_attr_e('Your URL', 'usp'); ?>"<?php if (usp_check_required('usp_url')) echo $usp_required; ?> class="usp-input">
+			<input id="user-submitted-url" name="user-submitted-url" type="url" value="" placeholder="<?php esc_attr_e('Your URL', 'usp'); ?>"<?php if (usp_check_required('usp_url')) echo $usp_required; ?> class="usp-input">
 		</fieldset>
 		<?php } if ($usp_options['usp_title'] == 'show' || $usp_options['usp_title'] == 'optn') { ?>
 		
@@ -82,7 +82,7 @@ else :
 		
 		<fieldset class="usp-captcha">
 			<label for="user-submitted-captcha"><?php echo $usp_options['usp_question']; ?></label>
-			<input id="user-submitted-captcha" name="user-submitted-captcha" type="text" value="" placeholder="<?php esc_attr_e('Antispam Question', 'usp'); ?>"<?php echo $usp_required; ?> class="usp-input<?php echo $usp_captcha; ?>" data-parsley-excluded="true">
+			<input id="user-submitted-captcha" name="user-submitted-captcha" type="text" value="" placeholder="<?php esc_attr_e('Antispam Question', 'usp'); ?>"<?php echo $usp_required; ?> class="usp-input<?php echo $usp_captcha; ?>">
 		</fieldset>
 		<?php } if ($usp_options['usp_turnstile'] == 'show') { ?>
 		
@@ -158,7 +158,7 @@ else :
 				<?php if ($usp_minImages < $usp_maxImages) : echo $usp_addAnother; endif; ?>
 			<?php else : ?>
 				
-				<input name="user-submitted-image[]" type="file" size="25" class="usp-input usp-clone" data-parsley-excluded="true" accept="image/*">
+				<input name="user-submitted-image[]" type="file" size="25" class="usp-input usp-clone" accept="image/*">
 				<?php echo $usp_addAnother; ?>
 			<?php endif; ?>
 				
@@ -171,7 +171,7 @@ else :
 		
 		<fieldset id="usp_verify" style="display:none;">
 			<label for="user-submitted-verify"><?php esc_html_e('Human verification: leave this field empty.', 'usp'); ?></label>
-			<input id="user-submitted-verify" name="user-submitted-verify" type="text" value="" data-parsley-excluded="true">
+			<input id="user-submitted-verify" name="user-submitted-verify" type="text" value="">
 		</fieldset>
 		
 		<?php echo usp_display_custom_checkbox(); ?>
